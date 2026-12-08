@@ -2,6 +2,8 @@
 
 A reusable, manifest-driven workflow design framework for reliable, reproducible, and scalable bioinformatics and scientific data analyses.
 
+https://github.com/JiahuaQu/my-controller-worker-monitor-finalizer-framework/blob/master/pics/high_resolution.png
+
 **Version 0.1.4 | Workflow Design Framework Edition**
 
 The primary contribution is a practical design methodology, not a new analytical algorithm, standalone software package, or general-purpose workflow engine. The framework separates scientific computation from task management, read-only monitoring, and validated result registration. The accompanying R scripts are illustrative reference implementations for independent batch tasks on Linux/HPC; their runtime validation remains pending.
