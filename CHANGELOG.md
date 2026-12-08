@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+- Add a public real-world application summary and lessons learned from library-wise single-cell annotation.
+- Keep private implementation links local and ignored by Git.
+- Update documentation navigation and citation version; execution code unchanged. Runtime validation of the generic reference implementation remains pending.
+
 ## 0.1.3
 - Reposition the repository as a workflow design framework with illustrative R implementations.
 - Add author ORCID and update suggested citation and acknowledgment.

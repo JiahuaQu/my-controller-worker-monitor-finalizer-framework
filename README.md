@@ -2,7 +2,7 @@
 
 A reusable, manifest-driven workflow design framework for reliable, reproducible, and scalable bioinformatics and scientific data analyses.
 
-**Version 0.1.3 | Workflow Design Framework Edition**
+**Version 0.1.4 | Workflow Design Framework Edition**
 
 The primary contribution is a practical design methodology, not a new analytical algorithm, standalone software package, or general-purpose workflow engine. The framework separates scientific computation from task management, read-only monitoring, and validated result registration. The accompanying R scripts are illustrative reference implementations for independent batch tasks on Linux/HPC; their runtime validation remains pending.
 
@@ -42,6 +42,7 @@ Read [reuse guide](docs/REUSE_GUIDE.md) and [architecture](docs/ARCHITECTURE.md)
 - [Architecture](docs/ARCHITECTURE.md): module contracts and operational safeguards.
 - [Reuse guide](docs/REUSE_GUIDE.md): adapting the framework to new projects.
 - [AI prompt](docs/AI_prompt.md): reusable instructions for AI-assisted workflow design.
+- [Real-world applications](examples/application/README.md): practical lessons and application references.
 - [Changelog](CHANGELOG.md): revision history.
 
 For a new project, share the AI prompt together with the architecture and reuse guide, then specify your scientific task, inputs, expected outputs and validation criteria. The prompt describes design requirements, not a claim that every feature is implemented.
@@ -52,7 +53,7 @@ If you use, adapt, or draw inspiration from this framework in research or workfl
 
 Suggested citation:
 
-> Qu, J.-H. (2026). *Controller–Worker–Monitor–Finalizer (CWMF): A Reusable Bioinformatics Workflow Design Framework* (Version 0.1.3) [Workflow design framework]. GitHub. https://github.com/JiahuaQu/my-controller-worker-monitor-finalizer-framework
+> Qu, J.-H. (2026). *Controller–Worker–Monitor–Finalizer (CWMF): A Reusable Bioinformatics Workflow Design Framework* (Version 0.1.4) [Workflow design framework]. GitHub. https://github.com/JiahuaQu/my-controller-worker-monitor-finalizer-framework
 
 For reproducibility, cite the specific version or commit used when possible.
 
