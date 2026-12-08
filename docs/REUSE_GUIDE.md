@@ -21,8 +21,11 @@
 | Spatial analysis | slide/FOV | cell IDs, coordinates, segmentation provenance |
 | cNMF | independent seed/rank | convergence and factor dimensions; aggregate jointly as required |
 
-## Prompt for future projects
-Design a manifest-driven Controller–Worker–Monitor–Finalizer workflow. First specify task independence, input/output contract, scientific validation, provenance, resource limits, failure isolation, cache invalidation, atomic publication and test plan. Keep monitoring read-only and finalization separate. Adapt the worker and validators to the scientific question. Do not silently remove cells or alter raw data. Distinguish implemented and proposed features.
+## AI-assisted reuse
+Use [AI_prompt.md](AI_prompt.md) as the canonical prompt, together with [ARCHITECTURE.md](ARCHITECTURE.md). Repository: https://github.com/JiahuaQu/my-controller-worker-monitor-finalizer-framework. Supply the scientific objective, task unit, manifest columns, input/output examples, existing scripts, reference versions, resource limits and validation criteria. Ask for a design review before implementation. The prompt states target requirements; the demo does not implement every production extension.
 
 ## Limitations
 The starter is a demonstration, not a validated production package. Serial process execution is intentional. No automatic retries, scheduler submission, distributed lock lease, multi-artifact transaction or full environment fingerprint. The included CI smoke test must be run before claiming runtime validation.
+
+## Citation and reuse
+The design documents and AI prompt can be reused independently of the R demo. Cite or acknowledge Jia-Hua Qu when adapting the framework; see [README](../README.md) for the suggested citation and [MIT License](../LICENSE) for reuse terms. Record the repository version or commit used. ORCID: https://orcid.org/0000-0003-3912-656X
