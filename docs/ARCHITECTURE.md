@@ -1,0 +1,14 @@
+# Architecture and operational contract
+
+Manifest defines unique task_id, relative input_path, include YES/NO, output_path (blank initially). Controller owns scheduling, lock, per-run snapshot, isolated Rscript execution, timeout, structured outcomes and incremental atomic CSV publication. Worker owns scientific validation, computation, output publication and structured result. Monitor reads only. Finalizer shares the controller lock, checks completed run coverage and successful outputs against current inputs, then publishes a new manifest snapshot. Failed and excluded tasks are not promoted.
+
+The demo uses a single RDS containing task ID, fingerprint and validated numeric payload. The fingerprint covers input, worker and config files (MD5 for change detection, not security). It does not cover common.R, packages, environment or references; extend it before production. Existing invalid outputs are not overwritten. Archive them after review. The controller checks all included tasks for cache validity rather than trusting a nonempty manifest output path. It records failures and continues; global filesystem failures can still terminate it. A normal process exit does not imply scientific success.
+
+## Lock ownership
+Atomic directory creation prevents cooperating controllers/finalizers from concurrent writes. owner.tsv records PID, hostname, user, UTC start, run ID, scheduler identifiers and working directory. Normal exit removes only a matching run ID. No automatic stale lock deletion. Inspect owner on its recorded host; check scheduler and descendant workers. PID reuse, remote nodes, missing owner metadata and orphaned children make local PID checks insufficient. Only after confirming no writer remains, archive/remove lock manually. Lock is advisory, not a distributed lease; filesystem semantics matter. Timeout may not kill every descendant. Scheduler job-wide termination remains outside process isolation.
+
+## Scientific example (de-identified)
+A historical single-cell workflow exposed two assumptions: merge-added barcode suffixes and duplicated raw-count layers. Fix barcode extraction while preserving GEM group and rejecting collisions; compare sparse matrices by aligned gene/cell IDs before removing exact duplicates. Preserve source objects, QC metadata and raw counts. Keep large per-cell program matrices as sidecars keyed by globally unique IDs. Zero-total cells are a reviewable failure, not an automatic deletion. Normal sparsity is not an error.
+
+## Production extensions
+Add code/config/reference/environment fingerprints, completion marker for multi-file artifacts, explicit failed-step events, resource-aware scheduling, bounded retries for transient errors, full output validation, and scheduler-aware monitoring. For dependent tasks or multi-node execution consider Nextflow/Snakemake. Do not split joint analyses into independent tasks unless scientifically valid.

@@ -1,0 +1,5 @@
+task_id,input_path,include,output_path
+a,data/a.txt,YES,
+b,data/b.txt,YES,
+c,data/c.txt,YES,
+d,data/a.txt,NO,

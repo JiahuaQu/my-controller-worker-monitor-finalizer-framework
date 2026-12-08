@@ -1,0 +1,7 @@
+root <- tempfile('cwmf-'); dir.create(root); file.copy(list.files('examples/demo',full.names=TRUE),root,recursive=TRUE)
+run <- function(script,args) stopifnot(system2(file.path(R.home('bin'),'Rscript'),shQuote(c(script,args)))==0L)
+latest <- function() tail(sort(list.dirs(file.path(root,'runs'),recursive=FALSE)),1)
+run('R/controller.R',root); s <- read.csv(file.path(latest(),'run_summary.csv')); stopifnot(identical(s$status,c('success','failed','success')), !dir.exists(file.path(root,'.controller_lock')))
+run('R/controller.R',root); s <- read.csv(file.path(latest(),'run_summary.csv')); stopifnot(identical(s$status,c('existing_verified','failed','existing_verified')))
+run('R/monitor.R',root); run('R/finalizer.R',c(root,latest())); m <- read.csv(list.files(root,pattern='^manifest_finalized_',full.names=TRUE)); stopifnot(sum(!is.na(m$output_path) & nzchar(m$output_path))==2L)
+source('R/lock.R'); l <- file.path(root,'.controller_lock'); acquire_lock(l,'test'); stopifnot(inherits(try(acquire_lock(l,'other'),silent=TRUE),'try-error')); release_lock(l,'test'); stopifnot(!dir.exists(l)); unlink(root,recursive=TRUE)
