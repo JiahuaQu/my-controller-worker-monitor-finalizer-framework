@@ -1,6 +1,7 @@
 # Controller–Worker–Monitor–Finalizer (CWMF) Framework
 
 A reusable, manifest-driven workflow design framework for reliable, reproducible, and scalable bioinformatics and scientific data analyses.
+
 [![CWMF Framework — Scalable, Fault-Tolerant, and Reproducible Bioinformatics Workflows](pics/high_resolution.png)](pics/high_resolution.png)
 
 **Version 0.1.4 | Workflow Design Framework Edition**
