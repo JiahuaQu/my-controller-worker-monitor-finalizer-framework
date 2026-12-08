@@ -4,6 +4,8 @@ A reusable, manifest-driven workflow design framework for reliable, reproducible
 
 [![CWMF Framework — Scalable, Fault-Tolerant, and Reproducible Bioinformatics Workflows](pics/high_resolution.png)](pics/high_resolution.png)
 
+*Figure 1. Overview of the Controller–Worker–Monitor–Finalizer (CWMF) workflow design framework.*
+
 **Version 0.1.4 | Workflow Design Framework Edition**
 
 The primary contribution is a practical design methodology, not a new analytical algorithm, standalone software package, or general-purpose workflow engine. The framework separates scientific computation from task management, read-only monitoring, and validated result registration. The accompanying R scripts are illustrative reference implementations for independent batch tasks on Linux/HPC; their runtime validation remains pending.
